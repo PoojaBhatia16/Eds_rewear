@@ -1,0 +1,15 @@
+.reviews-section { padding: 80px 0; background: var(--bg-dark); }
+.section-header { text-align: center; margin-bottom: 48px; }
+.section-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--terra); margin-bottom: 10px; }
+.section-title { font-family: var(--font-head); font-size: clamp(28px, 4vw, 44px); font-weight: 700; color: var(--brown); }
+.reviews-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 40px; }
+.review-card { background: var(--white); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 14px; }
+.review-stars { color: var(--terra); font-size: 16px; letter-spacing: 2px; }
+.review-text { font-size: 14px; color: var(--text-muted); line-height: 1.7; flex: 1; }
+.review-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.review-name { font-weight: 600; font-size: 13px; color: var(--brown); }
+.review-badge { font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terra); background: rgba(196,94,26,0.1); padding: 3px 8px; border-radius: 99px; }
+.reviews-trust { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.trust-pill { background: var(--white); border-radius: 99px; padding: 8px 20px; font-size: 12px; font-weight: 600; color: var(--brown-mid); box-shadow: var(--shadow-sm); }
+@media (max-width: 900px) { .reviews-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 500px) { .reviews-grid { grid-template-columns: 1fr; } }

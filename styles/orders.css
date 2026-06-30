@@ -1,0 +1,87 @@
+/* ============================================
+   ORDERS — order history cards
+   ============================================ */
+.orders-list { display: flex; flex-direction: column; gap: 18px; }
+
+.order-card {
+  background: var(--white, #fff); border: 1px solid rgba(65,45,21,0.08);
+  border-radius: var(--radius-lg, 16px); overflow: hidden;
+  box-shadow: var(--shadow-sm, 0 2px 10px rgba(0,0,0,0.04));
+}
+
+.order-card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; background: var(--bg, #E1DCC9);
+  border-bottom: 1px solid rgba(65,45,21,0.08);
+}
+.order-id { display: block; font-family: var(--font-head, serif); font-size: 15px; font-weight: 700; color: var(--brown, #1F150C); }
+.order-date { font-size: 12px; color: var(--text-muted, #6B5A45); }
+
+.order-status {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 100px;
+}
+.order-status--processing { background: rgba(196,94,26,0.14); color: var(--terra, #C45E1A); }
+.order-status--shipped    { background: rgba(61,74,46,0.12);  color: #3D4A2E; }
+.order-status--delivered  { background: rgba(61,74,46,0.16);  color: #2F3A24; }
+.order-status--cancelled  { background: var(--bg-dark, #D4CEB8); color: var(--text-muted, #6B5A45); }
+
+.order-items { padding: 8px 20px; }
+.order-item {
+  display: flex; align-items: center; gap: 14px; padding: 12px 0;
+  border-bottom: 1px solid rgba(65,45,21,0.06);
+}
+.order-item:last-child { border-bottom: none; }
+.order-item-img {
+  width: 56px; height: 70px; flex-shrink: 0; border-radius: 8px; overflow: hidden;
+  background: var(--bg-dark, #D4CEB8);
+}
+.order-item-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.order-item-info { flex: 1; min-width: 0; }
+.order-item-name { font-size: 14px; font-weight: 500; color: var(--brown, #1F150C); margin-bottom: 3px; }
+.order-item-meta { font-size: 12px; color: var(--text-muted, #6B5A45); }
+.order-item-price { font-size: 14px; font-weight: 600; color: var(--brown, #1F150C); white-space: nowrap; }
+
+.order-card-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; background: var(--bg, #E1DCC9);
+}
+.order-ship-label, .order-total-label {
+  display: block; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-muted, #6B5A45); margin-bottom: 2px;
+}
+.order-ship-val { font-size: 13px; color: var(--brown, #1F150C); }
+.order-total { text-align: right; }
+.order-total-val { font-family: var(--font-head, serif); font-size: 18px; font-weight: 700; color: var(--brown, #1F150C); }
+
+/* empty state */
+.orders-empty { text-align: center; padding: 60px 20px; }
+.orders-empty-ico { color: var(--text-muted, #6B5A45); display: inline-flex; margin-bottom: 14px; }
+.orders-empty-ico svg { width: 44px; height: 44px; }
+.orders-empty h4 { font-family: var(--font-head, serif); font-size: 20px; color: var(--brown, #1F150C); margin-bottom: 6px; }
+.orders-empty p { font-size: 13px; color: var(--text-muted, #6B5A45); margin-bottom: 20px; }
+.orders-loading { font-size: 13px; color: var(--text-muted, #6B5A45); padding: 20px 0; }
+
+@media (max-width: 600px) {
+  .order-item-img { width: 46px; height: 58px; }
+  .order-card-head, .order-items, .order-card-foot { padding-left: 14px; padding-right: 14px; }
+}
+
+/* clean order id (even lining numbers, not serif oldstyle) */
+.order-id {
+  font-family: var(--font-body, 'DM Sans', sans-serif) !important;
+  font-weight: 700; letter-spacing: 0.01em;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+
+/* clickable order item -> product page */
+.order-item.is-link {
+  text-decoration: none; color: inherit; cursor: pointer;
+  margin: 0 -10px; padding-left: 10px; padding-right: 10px;
+  border-radius: 10px; transition: background 150ms ease;
+}
+.order-item.is-link:hover { background: var(--bg, #E1DCC9); }
+.order-item-chev { color: var(--text-muted, #6B5A45); flex-shrink: 0; margin-left: 4px; opacity: 0; transition: opacity 150ms ease, transform 150ms ease; }
+.order-item.is-link:hover .order-item-chev { opacity: 1; transform: translateX(2px); }
+.order-item.is-link:hover .order-item-name { color: var(--terra, #C45E1A); }

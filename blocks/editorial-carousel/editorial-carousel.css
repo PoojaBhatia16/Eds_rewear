@@ -1,0 +1,26 @@
+.ec-section { padding: 72px 0; }
+.ec-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 36px; }
+.ec-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--terra); display: block; margin-bottom: 8px; }
+.ec-title { font-family: var(--font-head); font-size: clamp(26px, 3.5vw, 42px); font-weight: 700; color: var(--brown); margin: 0; }
+.ec-viewport { position: relative; overflow: hidden; }
+.ec-track { display: flex; }
+.ec-slide { flex-shrink: 0; width: calc(100% / 3); padding: 0 8px; opacity: 0.55; transform: scale(0.84); transition: opacity 400ms ease, transform 400ms ease; }
+.ec-slide.active { opacity: 1; transform: scale(1); }
+.ec-img-wrap { display: block; position: relative; aspect-ratio: 3/4; overflow: hidden; border-radius: var(--radius-lg); text-decoration: none; }
+.ec-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.img-placeholder { width: 100%; height: 100%; background: var(--bg-dark); }
+.ec-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%); opacity: 0; transition: opacity 250ms ease; }
+.ec-slide.active .ec-img-wrap:hover .ec-overlay { opacity: 1; }
+.ec-overlay-brand { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 4px; }
+.ec-overlay-name { font-family: var(--font-head); font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.ec-overlay-price { font-size: 16px; font-weight: 600; color: var(--terra-light); }
+.ec-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; background: var(--white); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-md); font-size: 18px; color: var(--brown); transition: all 150ms ease; z-index: 2; }
+.ec-arrow:hover { background: var(--brown); color: var(--bg); }
+.ec-arrow--prev { left: 8px; }
+.ec-arrow--next { right: 8px; }
+.ec-footer { margin-top: 24px; display: flex; justify-content: center; }
+.ec-dots { display: flex; gap: 6px; }
+.ec-dot { width: 8px; height: 8px; border-radius: 50%; border: none; background: rgba(65,45,21,0.2); cursor: pointer; transition: all 200ms ease; padding: 0; }
+.ec-dot.active { background: var(--brown); width: 24px; border-radius: 4px; }
+@media (max-width: 768px) { .ec-slide { width: calc(100% / 2); } }
+@media (max-width: 480px) { .ec-slide { width: 85%; } }

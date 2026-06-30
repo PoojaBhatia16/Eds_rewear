@@ -1,0 +1,18 @@
+.hiw-page { padding: 60px 0 80px; }
+.hiw-header { text-align: center; margin-bottom: 64px; }
+.hiw-title { font-family: var(--font-head); font-size: clamp(32px,5vw,56px); font-weight: 700; color: var(--brown); margin-bottom: 14px; }
+.hiw-sub { font-size: 16px; color: var(--text-muted); max-width: 50ch; margin: 0 auto; line-height: 1.7; }
+.hiw-section { margin-bottom: 64px; }
+.hiw-section-label { text-align: center; margin-bottom: 48px; }
+.hiw-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--terra); display: block; margin-bottom: 10px; }
+.hiw-section-title { font-family: var(--font-head); font-size: clamp(24px,3vw,36px); font-weight: 700; color: var(--brown); }
+.hiw-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 36px; }
+.hiw-step { text-align: center; padding: 32px 24px; background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); position: relative; }
+.hiw-step-num { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 28px; height: 28px; border-radius: 50%; background: var(--terra); color: white; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.hiw-step-icon { font-size: 36px; margin-bottom: 14px; margin-top: 8px; }
+.hiw-step-title { font-family: var(--font-head); font-size: 17px; font-weight: 700; color: var(--brown); margin-bottom: 10px; }
+.hiw-step-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+.hiw-cta { text-align: center; }
+.hiw-divider { height: 1px; background: rgba(65,45,21,0.1); margin: 0 0 64px; }
+@media (max-width: 768px) { .hiw-steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .hiw-steps { grid-template-columns: 1fr; } }

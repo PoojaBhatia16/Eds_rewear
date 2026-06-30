@@ -1,171 +1,107 @@
-import { getMetadata } from '../../scripts/aem.js';
-import { loadFragment } from '../fragment/fragment.js';
+export default function decorate(block) {
+  block.innerHTML = `
+    <nav class="nav">
+      <div class="container nav-inner">
+        <a href="/" class="nav-logo">RE<span>:</span>WEAR</a>
+        <ul class="nav-links" id="navLinks" role="list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/browse">Browse</a></li>
+          <li><a href="/collection">Discover</a></li>
+          <li><a href="/how-it-works">How It Works</a></li>
+          <li id="navAdminLinkWrap" class="is-hidden"><a href="/admin">Admin</a></li>
+        </ul>
+        <div class="nav-actions">
+          <form class="nav-search" id="navSearchForm" role="search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="search" placeholder="Search pieces…" id="navSearchInput" aria-label="Search"/>
+          </form>
+          <a href="/cart" class="nav-icon-btn" aria-label="Cart">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            <span class="cart-badge" id="cartBadge" style="display:none"></span>
+          </a>
+          <a href="/login" class="btn btn-secondary nav-login-btn" id="navLoginLink">Login</a>
+          <div class="nav-profile-wrap is-hidden" id="navUserMenu">
+            <button class="nav-avatar nav-icon-btn" aria-label="Profile">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            </button>
+            <div class="nav-hover-dropdown">
+              <div class="nav-hover-user">
+                <span id="navDropdownName"></span>
+                <span id="navDropdownEmail"></span>
+              </div>
+              <div class="nav-hover-divider"></div>
+              <a href="/profile" class="nav-hover-item">My Profile</a>
+              <a href="/orders" class="nav-hover-item">My Orders</a>
+              <a href="/wishlist" class="nav-hover-item">Wishlist</a>
+              <a href="/sell" class="nav-hover-item" id="dropdownSellLink"><span id="dropdownSellText">Start Selling</span></a>
+              <div class="nav-hover-divider"></div>
+              <button class="nav-hover-item nav-hover-logout" id="navLogoutBtn">Sign Out</button>
+            </div>
+          </div>
+          <button class="nav-hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  `;
 
-// media query match that indicates mobile/tablet width
-const isDesktop = window.matchMedia('(min-width: 900px)');
+  syncNav();
+  updateCartBadge();
 
-function closeOnEscape(e) {
-  if (e.code === 'Escape') {
-    const nav = document.getElementById('nav');
-    const navSections = nav.querySelector('.nav-sections');
-    if (!navSections) return;
-    const navSectionExpanded = navSections.querySelector('[aria-expanded="true"]');
-    if (navSectionExpanded && isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleAllNavSections(navSections);
-      navSectionExpanded.focus();
-    } else if (!isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleMenu(nav, navSections);
-      nav.querySelector('button').focus();
-    }
-  }
-}
+  const hamburger = block.querySelector('#navHamburger');
+  const links = block.querySelector('#navLinks');
+  hamburger.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', String(open));
+  });
 
-function closeOnFocusLost(e) {
-  const nav = e.currentTarget;
-  if (!nav.contains(e.relatedTarget)) {
-    const navSections = nav.querySelector('.nav-sections');
-    if (!navSections) return;
-    const navSectionExpanded = navSections.querySelector('[aria-expanded="true"]');
-    if (navSectionExpanded && isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleAllNavSections(navSections, false);
-    } else if (!isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleMenu(nav, navSections, false);
-    }
-  }
-}
+  block.querySelector('#navSearchForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = block.querySelector('#navSearchInput').value.trim();
+    if (q) window.location.href = `/browse?q=${encodeURIComponent(q)}`;
+  });
 
-function openOnKeydown(e) {
-  const focused = document.activeElement;
-  const isNavDrop = focused.className === 'nav-drop';
-  if (isNavDrop && (e.code === 'Enter' || e.code === 'Space')) {
-    const dropExpanded = focused.getAttribute('aria-expanded') === 'true';
-    // eslint-disable-next-line no-use-before-define
-    toggleAllNavSections(focused.closest('.nav-sections'));
-    focused.setAttribute('aria-expanded', dropExpanded ? 'false' : 'true');
-  }
-}
-
-function focusNavSection() {
-  document.activeElement.addEventListener('keydown', openOnKeydown);
-}
-
-/**
- * Toggles all nav sections
- * @param {Element} sections The container element
- * @param {Boolean} expanded Whether the element should be expanded or collapsed
- */
-function toggleAllNavSections(sections, expanded = false) {
-  if (!sections) return;
-  sections.querySelectorAll('.nav-sections .default-content-wrapper > ul > li').forEach((section) => {
-    section.setAttribute('aria-expanded', expanded);
+  block.querySelector('#navLogoutBtn').addEventListener('click', () => {
+    localStorage.removeItem('rewear_user');
+    window.location.href = '/';
   });
 }
 
-/**
- * Toggles the entire nav
- * @param {Element} nav The container element
- * @param {Element} navSections The nav sections within the container element
- * @param {*} forceExpanded Optional param to force nav expand behavior when not null
- */
-function toggleMenu(nav, navSections, forceExpanded = null) {
-  const expanded = forceExpanded !== null ? !forceExpanded : nav.getAttribute('aria-expanded') === 'true';
-  const button = nav.querySelector('.nav-hamburger button');
-  document.body.style.overflowY = (expanded || isDesktop.matches) ? '' : 'hidden';
-  nav.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-  toggleAllNavSections(navSections, expanded || isDesktop.matches ? 'false' : 'true');
-  button.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
-  // enable nav dropdown keyboard accessibility
-  if (navSections) {
-    const navDrops = navSections.querySelectorAll('.nav-drop');
-    if (isDesktop.matches) {
-      navDrops.forEach((drop) => {
-        if (!drop.hasAttribute('tabindex')) {
-          drop.setAttribute('tabindex', 0);
-          drop.addEventListener('focus', focusNavSection);
-        }
-      });
-    } else {
-      navDrops.forEach((drop) => {
-        drop.removeAttribute('tabindex');
-        drop.removeEventListener('focus', focusNavSection);
-      });
-    }
-  }
+function syncNav() {
+  const raw = localStorage.getItem('rewear_user');
+  const loginLink = document.getElementById('navLoginLink');
+  const userMenu = document.getElementById('navUserMenu');
+  const adminWrap = document.getElementById('navAdminLinkWrap');
+  const nameEl = document.getElementById('navDropdownName');
+  const emailEl = document.getElementById('navDropdownEmail');
+  const sellText = document.getElementById('dropdownSellText');
 
-  // enable menu collapse on escape keypress
-  if (!expanded || isDesktop.matches) {
-    // collapse menu on escape press
-    window.addEventListener('keydown', closeOnEscape);
-    // collapse menu on focus lost
-    nav.addEventListener('focusout', closeOnFocusLost);
-  } else {
-    window.removeEventListener('keydown', closeOnEscape);
-    nav.removeEventListener('focusout', closeOnFocusLost);
+  if (!raw) {
+    if (loginLink) loginLink.classList.remove('is-hidden');
+    if (userMenu) userMenu.classList.add('is-hidden');
+    if (adminWrap) adminWrap.classList.add('is-hidden');
+    return;
   }
+  try {
+    const user = JSON.parse(raw);
+    if (loginLink) loginLink.classList.add('is-hidden');
+    if (userMenu) userMenu.classList.remove('is-hidden');
+    if (nameEl) nameEl.textContent = user.name || user.email;
+    if (emailEl) emailEl.textContent = user.email;
+    if (sellText) sellText.textContent = (user.role === 'seller' || user.role === 'admin') ? 'Seller Dashboard' : 'Start Selling';
+    if (adminWrap) {
+      if (user.role === 'admin') adminWrap.classList.remove('is-hidden');
+      else adminWrap.classList.add('is-hidden');
+    }
+  } catch (_) { /* noop */ }
 }
 
-/**
- * loads and decorates the header, mainly the nav
- * @param {Element} block The header block element
- */
-export default async function decorate(block) {
-  // load nav as fragment
-  const navMeta = getMetadata('nav');
-  const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
-  const fragment = await loadFragment(navPath);
-
-  // decorate nav DOM
-  block.textContent = '';
-  const nav = document.createElement('nav');
-  nav.id = 'nav';
-  while (fragment.firstElementChild) nav.append(fragment.firstElementChild);
-
-  const classes = ['brand', 'sections', 'tools'];
-  classes.forEach((c, i) => {
-    const section = nav.children[i];
-    if (section) section.classList.add(`nav-${c}`);
-  });
-
-  const navBrand = nav.querySelector('.nav-brand');
-  const brandLink = navBrand.querySelector('.button');
-  if (brandLink) {
-    brandLink.className = '';
-    brandLink.closest('.button-container').className = '';
-  }
-
-  const navSections = nav.querySelector('.nav-sections');
-  if (navSections) {
-    navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
-      if (navSection.querySelector('ul')) navSection.classList.add('nav-drop');
-      navSection.addEventListener('click', () => {
-        if (isDesktop.matches) {
-          const expanded = navSection.getAttribute('aria-expanded') === 'true';
-          toggleAllNavSections(navSections);
-          navSection.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-        }
-      });
-    });
-  }
-
-  // hamburger for mobile
-  const hamburger = document.createElement('div');
-  hamburger.classList.add('nav-hamburger');
-  hamburger.innerHTML = `<button type="button" aria-controls="nav" aria-label="Open navigation">
-      <span class="nav-hamburger-icon"></span>
-    </button>`;
-  hamburger.addEventListener('click', () => toggleMenu(nav, navSections));
-  nav.prepend(hamburger);
-  nav.setAttribute('aria-expanded', 'false');
-  // prevent mobile nav behavior on window resize
-  toggleMenu(nav, navSections, isDesktop.matches);
-  isDesktop.addEventListener('change', () => toggleMenu(nav, navSections, isDesktop.matches));
-
-  const navWrapper = document.createElement('div');
-  navWrapper.className = 'nav-wrapper';
-  navWrapper.append(nav);
-  block.append(navWrapper);
+function updateCartBadge() {
+  const badge = document.getElementById('cartBadge');
+  if (!badge) return;
+  const cart = JSON.parse(localStorage.getItem('rewear_cart') || '[]');
+  const count = cart.reduce((s, i) => s + (i.qty || 1), 0);
+  badge.textContent = count || '';
+  badge.style.display = count ? 'flex' : 'none';
 }

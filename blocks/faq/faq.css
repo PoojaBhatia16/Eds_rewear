@@ -1,0 +1,17 @@
+.faq-page { padding: 60px 0 80px; }
+.faq-header { text-align: center; margin-bottom: 56px; }
+.faq-title { font-family: var(--font-head); font-size: clamp(32px,5vw,56px); font-weight: 700; color: var(--brown); margin-bottom: 14px; }
+.faq-subtitle { font-size: 16px; color: var(--text-muted); max-width: 50ch; margin: 0 auto; }
+.faq-list { max-width: 720px; margin: 0 auto 60px; }
+.faq-item { border-bottom: 1px solid rgba(65,45,21,0.1); }
+.faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; font-size: 15px; font-weight: 500; color: var(--brown); background: none; border: none; cursor: pointer; text-align: left; font-family: var(--font-body); }
+.faq-q:hover { color: var(--terra); }
+.faq-arrow { flex-shrink: 0; transition: transform 250ms ease; }
+.faq-item.open .faq-arrow { transform: rotate(180deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 300ms ease; }
+.faq-item.open .faq-a { max-height: 300px; }
+.faq-a p { padding-bottom: 20px; font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+.faq-contact { text-align: center; background: var(--white); border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-sm); max-width: 480px; margin: 0 auto; }
+.faq-contact h3 { font-family: var(--font-head); font-size: 22px; color: var(--brown); margin-bottom: 10px; }
+.faq-contact p { color: var(--text-muted); font-size: 14px; }
+.faq-contact a { color: var(--terra); font-weight: 600; }
