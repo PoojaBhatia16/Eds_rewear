@@ -1,0 +1,4 @@
+mountpoints:
+  /:
+    url: https://da.live/source/poojabhatia16/eds-rewear/
+    type: markup
